@@ -46,8 +46,13 @@ export const getStaticProps: GetStaticProps = async () => {
   const remoteICalUrl =
     'https://calendar.google.com/calendar/ical/info%40json-schema.org/public/basic.ics';
   const datesInfo = await fetchRemoteICalFile(remoteICalUrl)
-    .then((icalData: any) => printEventsForNextWeeks(ical.parseICS(icalData)))
-    .catch((error) => console.error('Error:', error));
+    .then((icalData: string | null) =>
+      icalData ? (printEventsForNextWeeks(ical.parseICS(icalData)) ?? []) : [],
+    )
+    .catch((error) => {
+      console.error('Error:', error);
+      return [];
+    });
   return { props: { blogPosts, datesInfo, fallback: false } };
 };
 
@@ -108,8 +113,7 @@ const Home = (props: any) => {
       rxdb: '/img/logos/sponsors/rxdb.svg',
       wda: '/img/logos/sponsors/wda-dark.svg',
       transcriptfetch: '/img/logos/sponsors/transcriptfetch-logo-white.png',
-      sourcemeta: '/img/logos/sponsors/sourcemeta-logo-light.svg',
-      dottxt: '/img/logos/sponsors/dottxt-logo-white.svg',
+      zeil: '/img/logos/sponsors/zeil-logo-dark.png',
       supadata: '/img/logos/sponsors/supadata-logo-light.svg',
       devevents: '/img/logos/dark-mode/dev_events_logo.png',
       nix: '/img/logos/sponsors/n-ix-logo.png',
@@ -138,9 +142,8 @@ const Home = (props: any) => {
       rxdb: '/img/logos/sponsors/rxdb.svg',
       wda: '/img/logos/sponsors/wda.svg',
       transcriptfetch: '/img/logos/sponsors/transcriptfetch-logo-dark.png',
-      sourcemeta: '/img/logos/sponsors/sourcemeta-logo-dark.svg',
       supadata: '/img/logos/sponsors/supadata-logo-dark.svg',
-      dottxt: '/img/logos/sponsors/dottxt-logo-dark.svg',
+      zeil: '/img/logos/sponsors/zeil-logo-light.png',
       devevents: '/img/logos/dark-mode/dev_events_logo.png',
       nix: '/img/logos/sponsors/n-ix-logo.png',
       oracle: '/img/logos/sponsors/Oracle.png',
@@ -370,7 +373,7 @@ const Home = (props: any) => {
             </p>
           </div>
           <div className='grid grid-cols-1 lg:grid-cols-3 gap-6 mb-12 mx-auto w-5/6 md:w-3/5 lg:w-5/6'>
-            <div className='p-4 w-full mb-6 dark:shadow-2xl'>
+            <div className='p-4 w-full mb-6 border border-gray-200 dark:border-none shadow-3xl rounded-[10px] dark:shadow-2xl transition-all duration-300 ease-in-out hover:scale-[1.03] hover:shadow-[0_10px_40px_rgba(0,44,196,0.15)] dark:hover:shadow-[0_10px_40px_rgba(84,104,255,0.2)]'>
               <Link
                 href='https://json-schema.org/slack'
                 target='_blank'
@@ -431,7 +434,7 @@ const Home = (props: any) => {
               </button>
             </div>
             {/* BlogPost Data */}
-            <div className='p-4 w-full mb-6 dark:shadow-2xl'>
+            <div className='p-4 w-full mb-6 border border-gray-200 dark:border-none shadow-3xl rounded-[10px] dark:shadow-2xl transition-all duration-300 ease-in-out hover:scale-[1.03] hover:shadow-[0_10px_40px_rgba(0,44,196,0.15)] dark:hover:shadow-[0_10px_40px_rgba(84,104,255,0.2)]'>
               <Link href={`/blog/posts/${blogPosts[0].slug}`}>
                 <h3 className='mb-5 font-semibold pt-1 dark:text-slate-200'>
                   The JSON Schema Blog
@@ -515,7 +518,7 @@ const Home = (props: any) => {
               </div>
             </div>
             <div>
-              <div className='p-4 md:w-full mb-6 mr-4 dark:shadow-2xl'>
+              <div className='p-4 md:w-full mb-6 mr-4 border border-gray-200 dark:border-none shadow-3xl rounded-[10px] dark:shadow-2xl transition-all duration-300 ease-in-out hover:scale-[1.03] hover:shadow-[0_10px_40px_rgba(0,44,196,0.15)] dark:hover:shadow-[0_10px_40px_rgba(84,104,255,0.2)]'>
                 <h3 className='mb-2 font-semibold dark:text-slate-200'>
                   JSON Schema Community Meetings & Events
                 </h3>
@@ -867,31 +870,16 @@ const Home = (props: any) => {
                 )}
               </a>
               <a
-                href='https://dottxt.ai/'
+                href='https://www.zeil.com/'
                 target='_blank'
                 rel='noopener noreferrer'
               >
                 {isClient && (
                   <>
                     <img
-                      src={logos.dottxt}
+                      src={logos.zeil}
                       className='w-44 transition-transform duration-300 hover:scale-105'
-                      alt='dottxt logo'
-                    />
-                  </>
-                )}
-              </a>
-              <a
-                href='https://www.sourcemeta.com/'
-                target='_blank'
-                rel='noopener noreferrer'
-              >
-                {isClient && (
-                  <>
-                    <img
-                      src={logos.sourcemeta}
-                      className='w-44 transition-transform duration-300 hover:scale-105'
-                      alt='sourcemeta logo'
+                      alt='ZEIL'
                     />
                   </>
                 )}
